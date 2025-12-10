@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSA Key Generator</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 20px;
+        text-align: center;
+    }
+    .box {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 400px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin-top: 15px;
+        font-size: 18px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+    button {
+        margin-top: 20px;
+        padding: 12px 20px;
+        font-size: 18px;
+        background: #0077ff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #005fcc;
+    }
+    .result {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #333;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Gerador de Chave BSA</h2>
+
+    <input id="machineCode" type="text" placeholder="Digite o Machine Code">
+
+    <button onclick="generateKey()">Gerar Chave</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function computeActivationKey(machineCode) {
+    let sum = 0;
+
+    for (let i = 0; i < machineCode.length; i++) {
+        sum += machineCode.charCodeAt(i);
+    }
+
+    const result = sum * 3 + 7;
+    return "BSA-" + result;
+}
+
+function generateKey() {
+    const code = document.getElementById("machineCode").value;
+    const key = computeActivationKey(code);
+    document.getElementById("result").innerText = key;
+}
+</script>
+
+</body>
+</html>
